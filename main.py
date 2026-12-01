@@ -4,16 +4,38 @@ from tkinter import ttk, messagebox, filedialog
 from docxtpl import DocxTemplate
 from num2words import num2words
 import os
+import sys
 
 # --------------------------------
 # CONFIGURACION
 # --------------------------------
 
 VENTANA_TITULO = "Automatizador de Cuentas de Cobro"
+######################## 
 
-CARPETA_PLANTILLAS = "plantillas"
-CARPETA_GENERADOS = "generados"
+# DIRECCION DE PLANTILLA
 
+# Ubicación de los recursos del programa
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+    RECURSOS_DIR = sys._MEIPASS
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    RECURSOS_DIR = BASE_DIR
+
+# Carpetas del programa
+CARPETA_PLANTILLAS = os.path.join(
+    RECURSOS_DIR, "plantillas"
+)
+
+CARPETA_GENERADOS = os.path.join(
+    BASE_DIR, "generados"
+)
+
+# Crear carpeta de documentos generados
+os.makedirs(CARPETA_GENERADOS, exist_ok=True)
+
+##########################
 os.makedirs(CARPETA_GENERADOS, exist_ok=True)
 
 # --------------------------------
